@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR Printing | Custom Jersey & Apparel</title>
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --paper:#f5f3ef;
+    --muted:#8a8a85;
+    --line:rgba(245,243,239,0.15);
+    --accent:#f5f3ef;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;
+    mix-blend-mode:difference;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:2px;font-size:15px;text-transform:uppercase;}
+  .brand img{height:28px;width:auto;filter:invert(1);}
+  .navlinks{display:flex;gap:28px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;}
+  .navlinks a{opacity:0.85;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  @media (max-width:720px){.navlinks{display:none;}}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:640px;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+  }
+  .hero video{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    filter:grayscale(25%) contrast(1.05);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 35%, rgba(0,0,0,0.85) 100%);
+  }
+  .hero-content{
+    position:relative;z-index:2;
+    width:100%;
+    padding:0 32px 72px;
+  }
+  .hero-eyebrow{
+    font-size:12px;letter-spacing:4px;text-transform:uppercase;
+    color:var(--muted);font-weight:700;margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(48px,9vw,128px);
+    line-height:0.9;
+    font-weight:900;
+    letter-spacing:-2px;
+    text-transform:uppercase;
+  }
+  .hero h1 span{display:block;}
+  .hero-sub{
+    margin-top:24px;
+    max-width:520px;
+    font-size:16px;
+    color:#cfcfc9;
+    line-height:1.6;
+  }
+  .hero-cta{
+    margin-top:36px;
+    display:flex;gap:14px;flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-block;
+    padding:16px 32px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    border-radius:999px;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--paper);color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid rgba(245,243,239,0.4);color:var(--paper);}
+  .btn-ghost:hover{background:rgba(245,243,239,0.08);}
+
+  /* MARQUEE */
+  .marquee{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    background:var(--ink);
+  }
+  .marquee-track{
+    display:inline-block;
+    animation:scroll 22s linear infinite;
+    font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);
+  }
+  .marquee-track span{margin:0 28px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* SECTION HEADER */
+  .section{padding:110px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:56px;gap:24px;flex-wrap:wrap;
+  }
+  .section-tag{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:14px;}
+  .section-title{font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:-1px;text-transform:uppercase;max-width:640px;line-height:1.02;}
+  .section-desc{max-width:340px;color:#b4b4ae;font-size:14px;line-height:1.7;}
+
+  /* GALLERY */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:var(--line);
+  }
+  .gallery figure{
+    position:relative;
+    background:#111;
+    aspect-ratio:1/1;
+    overflow:hidden;
+  }
+  .gallery img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .gallery figure:hover img{transform:scale(1.06);}
+  .gallery figcaption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:18px 20px;
+    background:linear-gradient(180deg, transparent, rgba(0,0,0,0.85));
+    font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;
+    opacity:0;transform:translateY(8px);
+    transition:all .3s ease;
+  }
+  .gallery figure:hover figcaption{opacity:1;transform:translateY(0);}
+  @media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.gallery{grid-template-columns:1fr;}}
+
+  /* SERVICES */
+  .services{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+  }
+  .service{
+    padding:40px 28px;
+    border-right:1px solid var(--line);
+  }
+  .service:last-child{border-right:none;}
+  .service .num{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:2px;}
+  .service h3{margin-top:60px;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:-0.5px;}
+  .service p{margin-top:12px;font-size:13px;color:#a3a39d;line-height:1.6;}
+  @media (max-width:860px){.services{grid-template-columns:repeat(2,1fr);}.service:nth-child(2){border-right:none;}}
+  @media (max-width:520px){.services{grid-template-columns:1fr;}.service{border-right:none !important;border-bottom:1px solid var(--line);}}
+
+  /* ABOUT / LOGO STRIP */
+  .about{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+  }
+  .about-logo{
+    display:flex;align-items:center;justify-content:center;
+    background:#111;border-radius:24px;padding:60px;
+  }
+  .about-logo img{width:100%;max-width:260px;filter:invert(1);}
+  .about-text .section-tag{margin-bottom:14px;}
+  .about-text h2{font-size:clamp(28px,4vw,42px);font-weight:900;text-transform:uppercase;line-height:1.08;letter-spacing:-1px;margin-bottom:20px;}
+  .about-text p{color:#b4b4ae;font-size:15px;line-height:1.75;max-width:460px;}
+  @media (max-width:800px){.about{grid-template-columns:1fr;}.about-logo{padding:40px;}}
+
+  /* CONTACT / FOOTER */
+  .contact{
+    background:var(--paper);color:var(--ink);
+    padding:110px 0 60px;
+  }
+  .contact h2{
+    font-size:clamp(36px,7vw,84px);font-weight:900;text-transform:uppercase;letter-spacing:-2px;line-height:0.95;
+  }
+  .contact-row{
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;
+    margin-top:48px;padding-top:32px;border-top:1px solid rgba(10,10,10,0.15);
+  }
+  .contact-links{display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:600;}
+  .contact-links a{border-bottom:1px solid transparent;transition:border-color .2s;}
+  .contact-links a:hover{border-color:var(--ink);}
+  .contact-social{display:flex;gap:18px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+  footer{
+    background:var(--paper);color:var(--ink);
+    padding:18px 0 32px;
+    font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6b6b66;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><img src="logo.jpg" alt="AR"> AR Printing</div>
+  <div class="navlinks">
+    <a href="#hasil">Hasil Kami</a>
+    <a href="#servis">Servis</a>
+    <a href="#about">Tentang</a>
+    <a href="#contact">Hubungi</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <video autoplay muted loop playsinline poster="frame_02.jpg">
+    <source src="hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="hero-eyebrow">Sublimation &middot; Jersey Custom &middot; Est. Kilang Printing</div>
+      <h1><span>Custom Your</span><span>Own Jersey</span></h1>
+      <p class="hero-sub">AR Printing mencetak jersey sukan, apparel pasukan dan tshirt custom kualiti tinggi — dari reka bentuk sampai siap jahit, semua dalam satu kilang.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Mula Order</a>
+        <a href="#hasil" class="btn btn-ghost">Tengok Hasil Kami</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>JERSEY CUSTOM</span><span>&bull;</span><span>SUBLIMATION PRINT</span><span>&bull;</span><span>TEAM APPAREL</span><span>&bull;</span><span>FULL PRINT TSHIRT</span><span>&bull;</span>
+    <span>JERSEY CUSTOM</span><span>&bull;</span><span>SUBLIMATION PRINT</span><span>&bull;</span><span>TEAM APPAREL</span><span>&bull;</span><span>FULL PRINT TSHIRT</span><span>&bull;</span>
+  </div>
+</div>
+
+<section class="section" id="hasil">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">Portfolio</div>
+        <div class="section-title">Hasil Kami</div>
+      </div>
+      <p class="section-desc">Setiap jersey dicetak penuh guna sublimation — warna tajam, tahan basuh, siap dijahit kemas di kilang sendiri.</p>
+    </div>
+  </div>
+  <div class="gallery">
+    <figure><img src="products/p1.jpg" alt="Jersey Supro Fine Art"><figcaption>Supro Fine Art</figcaption></figure>
+    <figure><img src="products/p3.jpg" alt="Jersey Mind Maroon"><figcaption>Mind &mdash; Maroon</figcaption></figure>
+    <figure><img src="products/p4.jpg" alt="Jersey Mind Black"><figcaption>Mind &mdash; Black</figcaption></figure>
+    <figure><img src="products/p2.jpg" alt="Jersey Supro Fine Art Polo"><figcaption>Supro Fine Art &mdash; Polo</figcaption></figure>
+    <figure><img src="products/p5.jpg" alt="Oversized Tee Akibat Pergaulan Padang White"><figcaption>Oversized Tee &mdash; White</figcaption></figure>
+    <figure><img src="products/p6.jpg" alt="Oversized Tee Akibat Pergaulan Padang Black"><figcaption>Oversized Tee &mdash; Black</figcaption></figure>
+  </div>
+</section>
+
+<section class="section" id="servis" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">Apa Kami Buat</div>
+        <div class="section-title">Servis</div>
+      </div>
+    </div>
+  </div>
+  <div class="services wrap" style="padding:0 24px;">
+    <div class="service">
+      <div class="num">01</div>
+      <h3>Jersey Custom</h3>
+      <p>Design sendiri, nama &amp; nombor, untuk pasukan bola sepak, futsal, e-sukan dan sukan sekolah.</p>
+    </div>
+    <div class="service">
+      <div class="num">02</div>
+      <h3>Sublimation Print</h3>
+      <p>Cetakan penuh warna tahan lama, tak luntur, selesa dipakai untuk aktiviti sukan.</p>
+    </div>
+    <div class="service">
+      <div class="num">03</div>
+      <h3>Apparel Pasukan</h3>
+      <p>Jaket, polo dan uniform korporat untuk event, kelab dan syarikat.</p>
+    </div>
+    <div class="service">
+      <div class="num">04</div>
+      <h3>Tshirt Full Print</h3>
+      <p>Oversized tee dan design custom untuk brand sendiri atau merchandise.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about-logo">
+      <img src="logo.jpg" alt="AR Printing Logo">
+    </div>
+    <div class="about-text">
+      <div class="section-tag">Tentang Kami</div>
+      <h2>Kilang printing, bukan sekadar vendor.</h2>
+      <p>AR Printing beroperasi sendiri dari kilang — mesin sublimation, cetak dan jahit semua di bawah satu bumbung. Setiap order kami pastikan kualiti consistent, dari sampel sampai bulk order ratusan helai.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Nak Custom<br>Jersey Hang?</h2>
+    <div class="contact-row">
+      <div class="contact-links">
+        <a href="https://arprinting.my">arprinting.my</a>
+        <a href="https://wa.me/60000000000">WhatsApp: +60 1X-XXX XXXX</a>
+      </div>
+      <div class="contact-social">
+        <a href="https://instagram.com/arprint.my">Instagram</a>
+        <a href="https://tiktok.com/@arprint.my">TikTok</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap" style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <span>&copy; AR Printing. All rights reserved.</span>
+    <span>Custom Your Own Jersey</span>
+  </div>
+</footer>
+
+</body>
+</html>
