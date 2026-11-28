@@ -407,7 +407,20 @@
     playing = isPlaying;
     btn.classList.toggle('is-playing', isPlaying);
   }
-  btn.addEventListener('click', () => {
+  function tryAutoStart(){
+    if (playing) return;
+    bgm.volume = 0.55;
+    bgm.play().then(() => setState(true)).catch(() => {});
+  }
+  // Try immediately (works if browser already trusts this site)
+  tryAutoStart();
+  // Fallback: start on the very first user interaction anywhere on the page
+  ['pointerdown','touchstart','keydown','wheel','scroll'].forEach(evt => {
+    window.addEventListener(evt, tryAutoStart, { once: true, passive: true });
+  });
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
     if (playing){
       bgm.pause();
       setState(false);
