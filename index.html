@@ -252,6 +252,30 @@
     .contact-wrap{padding:70px 24px;}
     .contact-title{font-size:36px;}
   }
+
+  /* MUSIC TOGGLE */
+  .music-toggle{
+    position:fixed;right:28px;bottom:28px;z-index:50;
+    width:58px;height:58px;border-radius:50%;
+    background:rgba(10,10,10,0.85);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.18);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    transition:transform 0.2s ease;
+  }
+  .music-toggle:hover{transform:scale(1.08);}
+  .music-icon{font-size:22px;}
+  .music-bars{display:none;gap:3px;align-items:flex-end;height:18px;}
+  .music-bars i{
+    width:3px;background:var(--gold);border-radius:2px;
+    animation:barBounce 0.9s ease-in-out infinite;
+  }
+  .music-bars i:nth-child(1){height:8px;animation-delay:0s;}
+  .music-bars i:nth-child(2){height:16px;animation-delay:0.2s;}
+  .music-bars i:nth-child(3){height:11px;animation-delay:0.4s;}
+  @keyframes barBounce{0%,100%{transform:scaleY(0.4);}50%{transform:scaleY(1);}}
+  .music-toggle.is-playing .music-icon{display:none;}
+  .music-toggle.is-playing .music-bars{display:flex;}
 </style>
 </head>
 <body>
@@ -368,6 +392,31 @@
     </div>
   </div>
 </section>
+
+<button id="musicToggle" class="music-toggle" aria-label="Toggle music">
+  <span class="music-icon">🎵</span>
+  <span class="music-bars"><i></i><i></i><i></i></span>
+</button>
+<audio id="bgm" src="assets/bgm.m4a" loop preload="auto"></audio>
+
+<script>
+  const bgm = document.getElementById('bgm');
+  const btn = document.getElementById('musicToggle');
+  let playing = false;
+  function setState(isPlaying){
+    playing = isPlaying;
+    btn.classList.toggle('is-playing', isPlaying);
+  }
+  btn.addEventListener('click', () => {
+    if (playing){
+      bgm.pause();
+      setState(false);
+    } else {
+      bgm.volume = 0.55;
+      bgm.play().then(() => setState(true)).catch(() => setState(false));
+    }
+  });
+</script>
 
 </body>
 </html>
